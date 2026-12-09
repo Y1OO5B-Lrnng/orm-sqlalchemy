@@ -10,11 +10,11 @@
 
 | 폴더 | 실습 내용 |
 |---|---|
-| labs_y1oo5b/01_model_create_all | • `create_engine`으로 MySQL 연결<br>• `User` 클래스로 users 테이블 정의, `create_all`로 생성<br>• `models_example.py`: nullable, default, ForeignKey, comment 같은 Column 옵션과 기본값이 자동으로 들어가는지 확인 |
-| labs_y1oo5b/02_create_depends | • `get_db`가 요청마다 세션을 열고(yield) 끝나면 닫음<br>• `Depends(get_db)`로 세션을 받아 add → commit → refresh로 회원 저장 |
-| labs_y1oo5b/03_create_sessionmaker | • `sessionmaker`로 세션 공장 `SessionLocal`을 만들고, 함수 안에서 세션을 직접 열고 닫음<br>• `/autoflush-test`로 autoflush를 켰을 때와 껐을 때 commit 전 조회가 어떻게 다른지 확인 |
-| labs_y1oo5b/04_read_users | • `SessionLocal` + `Depends(get_db)`를 함께 쓰는 실무 형태<br>• 중복 입력은 `IntegrityError`를 잡아 rollback 후 409<br>• offset, limit 목록, username 검색, id 조회 (없으면 404)<br>• `response_model` + `from_attributes`로 ORM 객체를 그대로 응답 |
-| labs_y1oo5b/05_practice_products | • 04 구조로 상품 관리 API를 처음부터 만든 종합 과제<br>• `Field`로 이름 1~100자, 가격 0 이상 검사 (어기면 422)<br>• `like`로 이름 부분 검색 |
+| 01_model_create_all | • `create_engine`으로 MySQL 연결<br>• `User` 클래스로 users 테이블 정의, `create_all`로 생성<br>• `models_example.py`: nullable, default, ForeignKey, comment 같은 Column 옵션과 기본값이 자동으로 들어가는지 확인 |
+| 02_create_depends | • `get_db`가 요청마다 세션을 열고(yield) 끝나면 닫음<br>• `Depends(get_db)`로 세션을 받아 add → commit → refresh로 회원 저장 |
+| 03_create_sessionmaker | • `sessionmaker`로 세션 공장 `SessionLocal`을 만들고, 함수 안에서 세션을 직접 열고 닫음<br>• `/autoflush-test`로 autoflush를 켰을 때와 껐을 때 commit 전 조회가 어떻게 다른지 확인 |
+| 04_read_users | • `SessionLocal` + `Depends(get_db)`를 함께 쓰는 실무 형태<br>• 중복 입력은 `IntegrityError`를 잡아 rollback 후 409<br>• offset, limit 목록, username 검색, id 조회 (없으면 404)<br>• `response_model` + `from_attributes`로 ORM 객체를 그대로 응답 |
+| 05_practice_products | • 04 구조로 상품 관리 API를 처음부터 만든 종합 과제<br>• `Field`로 이름 1~100자, 가격 0 이상 검사 (어기면 422)<br>• `like`로 이름 부분 검색 |
 
 ### 폴더 사이 관계
 
@@ -230,10 +230,10 @@ pip install -r requirements.txt
 
 $env:DB_PASSWORD = "내 MySQL root 비밀번호"
 
-cd labs_y1oo5b\04_read_users          # 01~05 모두 같은 방법
+cd 04_read_users          # 01~05 모두 같은 방법
 uvicorn main:app --reload             # http://127.0.0.1:8000/docs
 
-cd labs_y1oo5b\01_model_create_all
+cd 01_model_create_all
 python models_example.py              # Column 옵션 모델 테이블 생성 + 기본값 확인
 ```
 
